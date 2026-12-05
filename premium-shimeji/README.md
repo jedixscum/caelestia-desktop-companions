@@ -1,6 +1,6 @@
 # Desktop Companions — Premium Shimeji Cat
 
-This is the installable Caelestia / Quickshell plugin folder in this repository. It introduces **Mochi**, an original cream kitten companion drawn in a polished, soft-shaded Shimeji-inspired style.
+This is an optional standalone Caelestia / Quickshell plugin folder in this repository. Use it as a single-cat alternative to the main 20-species overlay; do not run both full-screen overlays at once. It introduces **Mochi**, an original cream kitten companion drawn in a polished, soft-shaded Shimeji-inspired style.
 
 ## Features
 
