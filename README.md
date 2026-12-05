@@ -8,7 +8,7 @@ A source-first Quickshell desktop-pet plugin for Caelestia KDE. Tiny companions 
 
 - Transparent, full-screen Quickshell overlay.
 - Several companion species: cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot.
-- Multiple companions at once.
+- Up to 16 companions at once, with independent movement.
 - Autonomous wandering, bouncing, occasional idle pauses and jetpack flight.
 - Click a companion to toggle its flight state; drag companions around.
 - Small on-screen controls to add a random friend, add the jetpack cat, and hide the overlay.
@@ -48,7 +48,7 @@ Stop the test instance with Ctrl+C. Do not run a second copy alongside an instal
 ## Compatibility and safety
 
 - Target: Caelestia KDE port on KDE Plasma 6 Wayland with Quickshell.
-- The plugin is an ordinary user-space QML overlay; it does not install KWin effects, change window rules, or require root.
+- The plugin is an ordinary user-space QML overlay; it does not install KWin effects, change window rules, or require root. Its input mask is limited to companion hitboxes and the control strip so ordinary desktop clicks pass through elsewhere.
 - Overlay input behavior varies by compositor/Quickshell version. If it intercepts desktop clicks or fails to render, disable it in Nexus and report the shell/Quickshell versions plus logs.
 - The plugin does not currently integrate with or import Shimeji assets. It is designed to coexist with Shimeji, but avoid enabling two full-screen pet overlays if they conflict.
 
