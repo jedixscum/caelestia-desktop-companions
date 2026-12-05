@@ -1,0 +1,26 @@
+{
+  "id": "caelestia-desktop-companions",
+  "name": "Caelestia Desktop Companions",
+  "description": "A playful desktop-pet collection with wandering friends and a jetpack-powered black cat.",
+  "version": "0.1.0",
+  "type": "quickshell",
+  "author": {
+    "name": "jedixscum",
+    "url": "https://github.com/jedixscum"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "default",
+  "keywords": [
+    "desktop-pets",
+    "companions",
+    "shimeji",
+    "jetpack-cat",
+    "quickshell",
+    "animation"
+  ],
+  "homepage": "https://github.com/jedixscum/caelestia-desktop-companions",
+  "repository": "https://github.com/jedixscum/caelestia-desktop-companions",
+  "shell-compat": {
+    "min": "2.3"
+  }
+}
