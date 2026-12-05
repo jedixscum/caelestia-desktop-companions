@@ -1,8 +1,8 @@
 {
   "id": "caelestia-desktop-companions",
   "name": "Caelestia Desktop Companions",
-  "description": "A collection of animated desktop pets, including a jetpack black cat, 20 species, moods, and interactive controls.",
-  "version": "0.2.0",
+  "description": "Polished illustrated desktop companions with 20 distinct creatures, expressive animated idle movement, and a jetpack cat.",
+  "version": "0.3.0",
   "type": "quickshell",
   "author": {
     "name": "jedixscum",
