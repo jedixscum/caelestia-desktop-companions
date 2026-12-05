@@ -22,115 +22,137 @@ PanelWindow {
     mask: Region {
         Region { item: toolbar }
         Region { item: speciesPanel }
+        Region { item: settingsPanel }
         Region {
-            x: companions.count > 0 ? companions.get(0).x : 0
-            y: companions.count > 0 ? companions.get(0).y : 0
-            width: companions.count > 0 ? 94 : 0
-            height: companions.count > 0 ? 92 : 0
+            x: settings.petsVisible && companions.count > 0 ? companions.get(0).x : 0
+            y: settings.petsVisible && companions.count > 0 ? companions.get(0).y : 0
+            width: settings.petsVisible && companions.count > 0 ? 94 : 0
+            height: settings.petsVisible && companions.count > 0 ? 92 : 0
         }
         Region {
-            x: companions.count > 1 ? companions.get(1).x : 0
-            y: companions.count > 1 ? companions.get(1).y : 0
-            width: companions.count > 1 ? 94 : 0
-            height: companions.count > 1 ? 92 : 0
+            x: settings.petsVisible && companions.count > 1 ? companions.get(1).x : 0
+            y: settings.petsVisible && companions.count > 1 ? companions.get(1).y : 0
+            width: settings.petsVisible && companions.count > 1 ? 94 : 0
+            height: settings.petsVisible && companions.count > 1 ? 92 : 0
         }
         Region {
-            x: companions.count > 2 ? companions.get(2).x : 0
-            y: companions.count > 2 ? companions.get(2).y : 0
-            width: companions.count > 2 ? 94 : 0
-            height: companions.count > 2 ? 92 : 0
+            x: settings.petsVisible && companions.count > 2 ? companions.get(2).x : 0
+            y: settings.petsVisible && companions.count > 2 ? companions.get(2).y : 0
+            width: settings.petsVisible && companions.count > 2 ? 94 : 0
+            height: settings.petsVisible && companions.count > 2 ? 92 : 0
         }
         Region {
-            x: companions.count > 3 ? companions.get(3).x : 0
-            y: companions.count > 3 ? companions.get(3).y : 0
-            width: companions.count > 3 ? 94 : 0
-            height: companions.count > 3 ? 92 : 0
+            x: settings.petsVisible && companions.count > 3 ? companions.get(3).x : 0
+            y: settings.petsVisible && companions.count > 3 ? companions.get(3).y : 0
+            width: settings.petsVisible && companions.count > 3 ? 94 : 0
+            height: settings.petsVisible && companions.count > 3 ? 92 : 0
         }
         Region {
-            x: companions.count > 4 ? companions.get(4).x : 0
-            y: companions.count > 4 ? companions.get(4).y : 0
-            width: companions.count > 4 ? 94 : 0
-            height: companions.count > 4 ? 92 : 0
+            x: settings.petsVisible && companions.count > 4 ? companions.get(4).x : 0
+            y: settings.petsVisible && companions.count > 4 ? companions.get(4).y : 0
+            width: settings.petsVisible && companions.count > 4 ? 94 : 0
+            height: settings.petsVisible && companions.count > 4 ? 92 : 0
         }
         Region {
-            x: companions.count > 5 ? companions.get(5).x : 0
-            y: companions.count > 5 ? companions.get(5).y : 0
-            width: companions.count > 5 ? 94 : 0
-            height: companions.count > 5 ? 92 : 0
+            x: settings.petsVisible && companions.count > 5 ? companions.get(5).x : 0
+            y: settings.petsVisible && companions.count > 5 ? companions.get(5).y : 0
+            width: settings.petsVisible && companions.count > 5 ? 94 : 0
+            height: settings.petsVisible && companions.count > 5 ? 92 : 0
         }
         Region {
-            x: companions.count > 6 ? companions.get(6).x : 0
-            y: companions.count > 6 ? companions.get(6).y : 0
-            width: companions.count > 6 ? 94 : 0
-            height: companions.count > 6 ? 92 : 0
+            x: settings.petsVisible && companions.count > 6 ? companions.get(6).x : 0
+            y: settings.petsVisible && companions.count > 6 ? companions.get(6).y : 0
+            width: settings.petsVisible && companions.count > 6 ? 94 : 0
+            height: settings.petsVisible && companions.count > 6 ? 92 : 0
         }
         Region {
-            x: companions.count > 7 ? companions.get(7).x : 0
-            y: companions.count > 7 ? companions.get(7).y : 0
-            width: companions.count > 7 ? 94 : 0
-            height: companions.count > 7 ? 92 : 0
+            x: settings.petsVisible && companions.count > 7 ? companions.get(7).x : 0
+            y: settings.petsVisible && companions.count > 7 ? companions.get(7).y : 0
+            width: settings.petsVisible && companions.count > 7 ? 94 : 0
+            height: settings.petsVisible && companions.count > 7 ? 92 : 0
         }
         Region {
-            x: companions.count > 8 ? companions.get(8).x : 0
-            y: companions.count > 8 ? companions.get(8).y : 0
-            width: companions.count > 8 ? 94 : 0
-            height: companions.count > 8 ? 92 : 0
+            x: settings.petsVisible && companions.count > 8 ? companions.get(8).x : 0
+            y: settings.petsVisible && companions.count > 8 ? companions.get(8).y : 0
+            width: settings.petsVisible && companions.count > 8 ? 94 : 0
+            height: settings.petsVisible && companions.count > 8 ? 92 : 0
         }
         Region {
-            x: companions.count > 9 ? companions.get(9).x : 0
-            y: companions.count > 9 ? companions.get(9).y : 0
-            width: companions.count > 9 ? 94 : 0
-            height: companions.count > 9 ? 92 : 0
+            x: settings.petsVisible && companions.count > 9 ? companions.get(9).x : 0
+            y: settings.petsVisible && companions.count > 9 ? companions.get(9).y : 0
+            width: settings.petsVisible && companions.count > 9 ? 94 : 0
+            height: settings.petsVisible && companions.count > 9 ? 92 : 0
         }
         Region {
-            x: companions.count > 10 ? companions.get(10).x : 0
-            y: companions.count > 10 ? companions.get(10).y : 0
-            width: companions.count > 10 ? 94 : 0
-            height: companions.count > 10 ? 92 : 0
+            x: settings.petsVisible && companions.count > 10 ? companions.get(10).x : 0
+            y: settings.petsVisible && companions.count > 10 ? companions.get(10).y : 0
+            width: settings.petsVisible && companions.count > 10 ? 94 : 0
+            height: settings.petsVisible && companions.count > 10 ? 92 : 0
         }
         Region {
-            x: companions.count > 11 ? companions.get(11).x : 0
-            y: companions.count > 11 ? companions.get(11).y : 0
-            width: companions.count > 11 ? 94 : 0
-            height: companions.count > 11 ? 92 : 0
+            x: settings.petsVisible && companions.count > 11 ? companions.get(11).x : 0
+            y: settings.petsVisible && companions.count > 11 ? companions.get(11).y : 0
+            width: settings.petsVisible && companions.count > 11 ? 94 : 0
+            height: settings.petsVisible && companions.count > 11 ? 92 : 0
         }
         Region {
-            x: companions.count > 12 ? companions.get(12).x : 0
-            y: companions.count > 12 ? companions.get(12).y : 0
-            width: companions.count > 12 ? 94 : 0
-            height: companions.count > 12 ? 92 : 0
+            x: settings.petsVisible && companions.count > 12 ? companions.get(12).x : 0
+            y: settings.petsVisible && companions.count > 12 ? companions.get(12).y : 0
+            width: settings.petsVisible && companions.count > 12 ? 94 : 0
+            height: settings.petsVisible && companions.count > 12 ? 92 : 0
         }
         Region {
-            x: companions.count > 13 ? companions.get(13).x : 0
-            y: companions.count > 13 ? companions.get(13).y : 0
-            width: companions.count > 13 ? 94 : 0
-            height: companions.count > 13 ? 92 : 0
+            x: settings.petsVisible && companions.count > 13 ? companions.get(13).x : 0
+            y: settings.petsVisible && companions.count > 13 ? companions.get(13).y : 0
+            width: settings.petsVisible && companions.count > 13 ? 94 : 0
+            height: settings.petsVisible && companions.count > 13 ? 92 : 0
         }
         Region {
-            x: companions.count > 14 ? companions.get(14).x : 0
-            y: companions.count > 14 ? companions.get(14).y : 0
-            width: companions.count > 14 ? 94 : 0
-            height: companions.count > 14 ? 92 : 0
+            x: settings.petsVisible && companions.count > 14 ? companions.get(14).x : 0
+            y: settings.petsVisible && companions.count > 14 ? companions.get(14).y : 0
+            width: settings.petsVisible && companions.count > 14 ? 94 : 0
+            height: settings.petsVisible && companions.count > 14 ? 92 : 0
         }
         Region {
-            x: companions.count > 15 ? companions.get(15).x : 0
-            y: companions.count > 15 ? companions.get(15).y : 0
-            width: companions.count > 15 ? 94 : 0
-            height: companions.count > 15 ? 92 : 0
+            x: settings.petsVisible && companions.count > 15 ? companions.get(15).x : 0
+            y: settings.petsVisible && companions.count > 15 ? companions.get(15).y : 0
+            width: settings.petsVisible && companions.count > 15 ? 94 : 0
+            height: settings.petsVisible && companions.count > 15 ? 92 : 0
         }
     }
 
     property var species: [
         "cat", "dog", "fox", "bunny", "frog", "duck",
-        "ghost", "slime", "penguin", "dragon", "robot"
+        "ghost", "slime", "penguin", "dragon", "robot",
+        "raccoon", "owl", "capybara", "red-panda", "axolotl",
+        "bee", "bat", "panda", "unicorn"
     ]
     property var palettes: ({
         cat: "#24242d", dog: "#b97845", fox: "#d87936",
         bunny: "#e9d9d0", frog: "#68bd78", duck: "#f2cf4d",
         ghost: "#d8e7ff", slime: "#8cdbbc", penguin: "#39465b",
-        dragon: "#8c75c8", robot: "#91a8bb"
+        dragon: "#8c75c8", robot: "#91a8bb",
+        raccoon: "#85858d", owl: "#a98761", capybara: "#a87955",
+        "red-panda": "#c66d42", axolotl: "#ef9bb5", bee: "#e8bf36",
+        bat: "#5d536f", panda: "#f0eee8", unicorn: "#d7b9ef"
     })
     property int nextId: 0
+    property var petNames: [
+        "Mochi", "Pickles", "Miso", "Biscuit", "Pixel", "Noodle",
+        "Pebble", "Waffles", "Sprout", "Boba", "Pudding", "Orbit",
+        "Toast", "Muffin", "Pippin", "Bean", "Cosmo", "Cricket"
+    ]
+    property var moods: ["curious", "sleepy", "happy", "zoomies"]
+
+    PersistentProperties {
+        id: settings
+        reloadableId: "caelestiaDesktopCompanionsSettings"
+        property bool paused: false
+        property bool petsVisible: true
+        property bool showNames: true
+        property bool ambientEffects: true
+        property real movementSpeed: 1.0
+    }
 
     ListModel {
         id: companions
@@ -147,6 +169,8 @@ PanelWindow {
             x: 30 + Math.random() * Math.max(1, w - 30),
             y: 70 + Math.random() * Math.max(1, h - 70),
             flying: flying,
+            name: petNames[Math.floor(Math.random() * petNames.length)],
+            mood: moods[Math.floor(Math.random() * moods.length)],
             phase: Math.random() * 6.28,
             speed: 0.65 + Math.random() * 1.15,
             scale: 0.82 + Math.random() * 0.32
@@ -269,12 +293,22 @@ PanelWindow {
         ctx.fill()
         ctx.globalAlpha = 1
 
-        // Eyes
+        // Expressive eyes: sleepy companions blink with little curved lines.
         ctx.fillStyle = dark
+        ctx.strokeStyle = dark
+        ctx.lineWidth = 2
         ctx.beginPath()
-        ctx.arc(-7, -15, 2.5, 0, Math.PI * 2)
-        ctx.arc(7, -15, 2.5, 0, Math.PI * 2)
-        ctx.fill()
+        if (p.mood === "sleepy") {
+            ctx.moveTo(-10, -14)
+            ctx.quadraticCurveTo(-7, -10, -4, -14)
+            ctx.moveTo(4, -14)
+            ctx.quadraticCurveTo(7, -10, 10, -14)
+            ctx.stroke()
+        } else {
+            ctx.arc(-7, -15, 2.5, 0, Math.PI * 2)
+            ctx.arc(7, -15, 2.5, 0, Math.PI * 2)
+            ctx.fill()
+        }
 
         // Nose / beak / mouth
         if (p.kind === "duck") {
@@ -341,6 +375,129 @@ PanelWindow {
             ctx.fill()
         }
 
+        // Species-specific silhouettes and markings.
+        if (p.kind === "raccoon") {
+            ctx.fillStyle = "#343541"
+            ctx.beginPath()
+            ctx.ellipse(-8, -15, 7, 5, -0.12, 0, Math.PI * 2)
+            ctx.ellipse(8, -15, 7, 5, 0.12, 0, Math.PI * 2)
+            ctx.fill()
+            ctx.fillStyle = "#f1e5d6"
+            ctx.beginPath()
+            ctx.arc(0, -7, 2, 0, Math.PI * 2)
+            ctx.fill()
+        } else if (p.kind === "owl") {
+            ctx.fillStyle = "#f5e6c9"
+            ctx.beginPath()
+            ctx.arc(-9, -15, 7, 0, Math.PI * 2)
+            ctx.arc(9, -15, 7, 0, Math.PI * 2)
+            ctx.fill()
+            ctx.fillStyle = "#d99b45"
+            ctx.beginPath()
+            ctx.moveTo(-3, -7)
+            ctx.lineTo(3, -7)
+            ctx.lineTo(0, -2)
+            ctx.closePath()
+            ctx.fill()
+        } else if (p.kind === "axolotl") {
+            ctx.strokeStyle = "#f49bb8"
+            ctx.lineWidth = 4
+            for (var g = -1; g <= 1; ++g) {
+                ctx.beginPath()
+                ctx.moveTo(-17, -17 + g * 4)
+                ctx.lineTo(-27, -22 + g * 7)
+                ctx.stroke()
+                ctx.beginPath()
+                ctx.moveTo(17, -17 + g * 4)
+                ctx.lineTo(27, -22 + g * 7)
+                ctx.stroke()
+            }
+        } else if (p.kind === "bee") {
+            ctx.fillStyle = "#fff4d6"
+            ctx.globalAlpha = 0.82
+            ctx.beginPath()
+            ctx.ellipse(-13, -28, 8, 12, -0.65, 0, Math.PI * 2)
+            ctx.ellipse(13, -28, 8, 12, 0.65, 0, Math.PI * 2)
+            ctx.fill()
+            ctx.globalAlpha = 1
+            ctx.strokeStyle = "#443c31"
+            ctx.lineWidth = 5
+            ctx.beginPath()
+            ctx.moveTo(-14, 7)
+            ctx.lineTo(14, 7)
+            ctx.stroke()
+        } else if (p.kind === "bat") {
+            ctx.fillStyle = "#51465f"
+            ctx.beginPath()
+            ctx.moveTo(-16, 1)
+            ctx.lineTo(-34, -11)
+            ctx.lineTo(-29, 9)
+            ctx.lineTo(-17, 17)
+            ctx.moveTo(16, 1)
+            ctx.lineTo(34, -11)
+            ctx.lineTo(29, 9)
+            ctx.lineTo(17, 17)
+            ctx.closePath()
+            ctx.fill()
+        } else if (p.kind === "panda") {
+            ctx.fillStyle = "#292b35"
+            ctx.beginPath()
+            ctx.ellipse(-8, -15, 5, 7, -0.25, 0, Math.PI * 2)
+            ctx.ellipse(8, -15, 5, 7, 0.25, 0, Math.PI * 2)
+            ctx.arc(-16, -31, 7, 0, Math.PI * 2)
+            ctx.arc(16, -31, 7, 0, Math.PI * 2)
+            ctx.fill()
+        } else if (p.kind === "unicorn") {
+            ctx.fillStyle = "#f6dc83"
+            ctx.beginPath()
+            ctx.moveTo(-4, -30)
+            ctx.lineTo(0, -49)
+            ctx.lineTo(5, -30)
+            ctx.closePath()
+            ctx.fill()
+            ctx.strokeStyle = "#ffffff"
+            ctx.lineWidth = 2
+            ctx.beginPath()
+            ctx.moveTo(-1, -33)
+            ctx.lineTo(2, -43)
+            ctx.stroke()
+        } else if (p.kind === "capybara") {
+            ctx.fillStyle = "#4a3429"
+            ctx.beginPath()
+            ctx.arc(-10, -27, 3, 0, Math.PI * 2)
+            ctx.arc(10, -27, 3, 0, Math.PI * 2)
+            ctx.fill()
+        } else if (p.kind === "red-panda") {
+            ctx.strokeStyle = "#f1c7a3"
+            ctx.lineWidth = 3
+            for (var stripe = 0; stripe < 3; ++stripe) {
+                ctx.beginPath()
+                ctx.moveTo(22 + stripe * 2, 2 + stripe * 3)
+                ctx.lineTo(29 + stripe * 2, -2 + stripe * 3)
+                ctx.stroke()
+            }
+        }
+
+        if (settings.ambientEffects) {
+            ctx.fillStyle = "#fff1b8"
+            ctx.globalAlpha = 0.72
+            ctx.beginPath()
+            ctx.arc(-31, -29 + Math.sin(p.phase * 2) * 3, 2, 0, Math.PI * 2)
+            ctx.arc(31, -3 + Math.cos(p.phase * 1.7) * 3, 1.7, 0, Math.PI * 2)
+            ctx.fill()
+            ctx.globalAlpha = 1
+        }
+
+        if (settings.showNames) {
+            ctx.font = "bold 10px sans-serif"
+            ctx.textAlign = "center"
+            ctx.fillStyle = "#ffffff"
+            ctx.shadowColor = "#171923"
+            ctx.shadowBlur = 4
+            ctx.fillText(p.name + " · " + p.mood, 0, 54)
+            ctx.shadowBlur = 0
+        }
+
         ctx.restore()
     }
 
@@ -351,8 +508,10 @@ PanelWindow {
         onPaint: {
             var ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
-            for (var i = 0; i < companions.count; ++i)
-                root.drawPet(ctx, companions.get(i))
+            if (settings.petsVisible) {
+                for (var i = 0; i < companions.count; ++i)
+                    root.drawPet(ctx, companions.get(i))
+            }
         }
     }
 
@@ -365,6 +524,7 @@ PanelWindow {
             y: companions.get(index).y
             width: 94
             height: 92
+            visible: settings.petsVisible
             z: 2
 
             property real pressX: 0
@@ -372,7 +532,7 @@ PanelWindow {
 
             MouseArea {
                 anchors.fill: parent
-                acceptedButtons: Qt.LeftButton
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onPressed: {
                     hitTarget.pressX = mouse.x
                     hitTarget.pressY = mouse.y
@@ -384,7 +544,12 @@ PanelWindow {
                                            mouse.y - hitTarget.pressY)
                     }
                 }
-                onClicked: root.toggleFlight(hitTarget.index)
+                onClicked: {
+                    if (mouse.button === Qt.RightButton)
+                        companions.remove(hitTarget.index)
+                    else
+                        root.toggleFlight(hitTarget.index)
+                }
                 cursorShape: Qt.OpenHandCursor
             }
         }
@@ -392,12 +557,13 @@ PanelWindow {
 
     Timer {
         interval: 32
-        running: true
+        running: !settings.paused && settings.petsVisible
         repeat: true
         onTriggered: {
             for (var i = 0; i < companions.count; ++i) {
                 var p = companions.get(i)
-                var phase = p.phase + 0.055 * p.speed
+                var moodPace = p.mood === "sleepy" ? 0.38 : 1.0
+                var phase = p.phase + 0.055 * p.speed * settings.movementSpeed * moodPace
                 var x = p.x
                 var y = p.y
                 var direction = 1
@@ -466,12 +632,28 @@ PanelWindow {
                 MouseArea { id: jetpack; anchors.fill: parent; hoverEnabled: true; onClicked: root.addCompanion("cat", true) }
             }
             Rectangle {
+                width: 34
+                height: 30
+                radius: 15
+                color: pauseButton.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: settings.paused ? "▶" : "Ⅱ"; color: "white"; font.pixelSize: 15 }
+                MouseArea { id: pauseButton; anchors.fill: parent; hoverEnabled: true; onClicked: settings.paused = !settings.paused }
+            }
+            Rectangle {
+                width: 34
+                height: 30
+                radius: 15
+                color: settingsButton.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "⚙"; color: "white"; font.pixelSize: 16 }
+                MouseArea { id: settingsButton; anchors.fill: parent; hoverEnabled: true; onClicked: settingsPanel.visible = !settingsPanel.visible }
+            }
+            Rectangle {
                 width: 30
                 height: 30
                 radius: 15
                 color: hideButton.containsMouse ? "#a54b55" : "#743c49"
-                Text { anchors.centerIn: parent; text: "×"; color: "white"; font.pixelSize: 19 }
-                MouseArea { id: hideButton; anchors.fill: parent; hoverEnabled: true; onClicked: root.visible = false }
+                Text { anchors.centerIn: parent; text: settings.petsVisible ? "◉" : "○"; color: "white"; font.pixelSize: 16 }
+                MouseArea { id: hideButton; anchors.fill: parent; hoverEnabled: true; onClicked: settings.petsVisible = !settings.petsVisible }
             }
         }
     }
@@ -485,7 +667,7 @@ PanelWindow {
         anchors.right: toolbar.right
         anchors.topMargin: 8
         width: 278
-        height: 156
+        height: 260
         radius: 16
         color: "#ee202431"
         border.color: "#667b8da8"
@@ -520,6 +702,64 @@ PanelWindow {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    Rectangle {
+        id: settingsPanel
+        z: 12
+        visible: false
+        anchors.top: toolbar.bottom
+        anchors.right: toolbar.right
+        anchors.topMargin: 8
+        width: 224
+        height: 158
+        radius: 16
+        color: "#ee202431"
+        border.color: "#667b8da8"
+
+        Grid {
+            anchors.fill: parent
+            anchors.margins: 10
+            columns: 2
+            spacing: 8
+
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: namesToggle.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Names: " + (settings.showNames ? "On" : "Off"); color: "white"; font.pixelSize: 11 }
+                MouseArea { id: namesToggle; anchors.fill: parent; hoverEnabled: true; onClicked: settings.showNames = !settings.showNames }
+            }
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: sparklesToggle.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Sparkles: " + (settings.ambientEffects ? "On" : "Off"); color: "white"; font.pixelSize: 11 }
+                MouseArea { id: sparklesToggle; anchors.fill: parent; hoverEnabled: true; onClicked: settings.ambientEffects = !settings.ambientEffects }
+            }
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: speedDown.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Speed −"; color: "white"; font.pixelSize: 11 }
+                MouseArea { id: speedDown; anchors.fill: parent; hoverEnabled: true; onClicked: settings.movementSpeed = Math.max(0.35, settings.movementSpeed - 0.15) }
+            }
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: speedUp.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Speed +"; color: "white"; font.pixelSize: 11 }
+                MouseArea { id: speedUp; anchors.fill: parent; hoverEnabled: true; onClicked: settings.movementSpeed = Math.min(2.0, settings.movementSpeed + 0.15) }
+            }
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: clearPets.containsMouse ? "#a54b55" : "#743c49"
+                Text { anchors.centerIn: parent; text: "Clear pets"; color: "white"; font.pixelSize: 11 }
+                MouseArea { id: clearPets; anchors.fill: parent; hoverEnabled: true; onClicked: companions.clear() }
+            }
+            Rectangle {
+                width: 94; height: 30; radius: 9
+                color: closeSettings.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Done"; color: "white"; font.pixelSize: 11 }
+                MouseArea { id: closeSettings; anchors.fill: parent; hoverEnabled: true; onClicked: settingsPanel.visible = false }
             }
         }
     }
