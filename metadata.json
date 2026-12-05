@@ -9,7 +9,7 @@
     "url": "https://github.com/jedixscum"
   },
   "license": "GPL-3.0-or-later",
-  "icon": "default",
+  "icon": "icon.svg",
   "keywords": [
     "desktop-pets",
     "companions",
