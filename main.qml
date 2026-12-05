@@ -17,6 +17,108 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
+    // Keep the full-screen visual surface click-through everywhere except
+    // the companion hitboxes and the small control strip.
+    mask: Region {
+        Region { item: toolbar }
+        Region {
+            x: companions.count > 0 ? companions.get(0).x : 0
+            y: companions.count > 0 ? companions.get(0).y : 0
+            width: companions.count > 0 ? 94 : 0
+            height: companions.count > 0 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 1 ? companions.get(1).x : 0
+            y: companions.count > 1 ? companions.get(1).y : 0
+            width: companions.count > 1 ? 94 : 0
+            height: companions.count > 1 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 2 ? companions.get(2).x : 0
+            y: companions.count > 2 ? companions.get(2).y : 0
+            width: companions.count > 2 ? 94 : 0
+            height: companions.count > 2 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 3 ? companions.get(3).x : 0
+            y: companions.count > 3 ? companions.get(3).y : 0
+            width: companions.count > 3 ? 94 : 0
+            height: companions.count > 3 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 4 ? companions.get(4).x : 0
+            y: companions.count > 4 ? companions.get(4).y : 0
+            width: companions.count > 4 ? 94 : 0
+            height: companions.count > 4 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 5 ? companions.get(5).x : 0
+            y: companions.count > 5 ? companions.get(5).y : 0
+            width: companions.count > 5 ? 94 : 0
+            height: companions.count > 5 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 6 ? companions.get(6).x : 0
+            y: companions.count > 6 ? companions.get(6).y : 0
+            width: companions.count > 6 ? 94 : 0
+            height: companions.count > 6 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 7 ? companions.get(7).x : 0
+            y: companions.count > 7 ? companions.get(7).y : 0
+            width: companions.count > 7 ? 94 : 0
+            height: companions.count > 7 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 8 ? companions.get(8).x : 0
+            y: companions.count > 8 ? companions.get(8).y : 0
+            width: companions.count > 8 ? 94 : 0
+            height: companions.count > 8 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 9 ? companions.get(9).x : 0
+            y: companions.count > 9 ? companions.get(9).y : 0
+            width: companions.count > 9 ? 94 : 0
+            height: companions.count > 9 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 10 ? companions.get(10).x : 0
+            y: companions.count > 10 ? companions.get(10).y : 0
+            width: companions.count > 10 ? 94 : 0
+            height: companions.count > 10 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 11 ? companions.get(11).x : 0
+            y: companions.count > 11 ? companions.get(11).y : 0
+            width: companions.count > 11 ? 94 : 0
+            height: companions.count > 11 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 12 ? companions.get(12).x : 0
+            y: companions.count > 12 ? companions.get(12).y : 0
+            width: companions.count > 12 ? 94 : 0
+            height: companions.count > 12 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 13 ? companions.get(13).x : 0
+            y: companions.count > 13 ? companions.get(13).y : 0
+            width: companions.count > 13 ? 94 : 0
+            height: companions.count > 13 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 14 ? companions.get(14).x : 0
+            y: companions.count > 14 ? companions.get(14).y : 0
+            width: companions.count > 14 ? 94 : 0
+            height: companions.count > 14 ? 92 : 0
+        }
+        Region {
+            x: companions.count > 15 ? companions.get(15).x : 0
+            y: companions.count > 15 ? companions.get(15).y : 0
+            width: companions.count > 15 ? 94 : 0
+            height: companions.count > 15 ? 92 : 0
+        }
+    }
+
     property var species: [
         "cat", "dog", "fox", "bunny", "frog", "duck",
         "ghost", "slime", "penguin", "dragon", "robot"
@@ -34,6 +136,9 @@ PanelWindow {
     }
 
     function addCompanion(kind, flying) {
+        // Bound the number of active hit regions and keep the overlay light.
+        if (companions.count >= 16)
+            companions.remove(0)
         var w = Math.max(140, root.width - 130)
         var h = Math.max(140, root.height - 150)
         companions.append({
