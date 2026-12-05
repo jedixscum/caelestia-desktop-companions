@@ -19,7 +19,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively 
 - **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
 - **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
 
-The 21-cell sprite atlas now gives the standard cat a custom, softly shaded illustrated kitten sprite; the other 19 species and the dedicated jetpack-cat artwork remain in the atlas. Quickshell animates each sprite with independent bobbing, scale, and tilt. All artwork stays local and self-contained.
+The original 20-species collection and jetpack cat remain intact. A separate `premium-shimeji/` plugin folder adds an optional standalone kitten companion with custom illustrated artwork, idle motion, dragging, and a compact menu. Install that folder instead of running both full-screen overlays together.
 
 ## Install
 
