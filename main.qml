@@ -149,8 +149,8 @@ PanelWindow {
         reloadableId: "caelestiaDesktopCompanionsSettings"
         property bool paused: false
         property bool petsVisible: true
-        property bool showNames: true
-        property bool ambientEffects: true
+        property bool showNames: false
+        property bool ambientEffects: false
         property real movementSpeed: 1.0
 }
 
@@ -167,13 +167,14 @@ PanelWindow {
         companions.append({
             kind: kind,
             x: 30 + Math.random() * Math.max(1, w - 30),
-            y: 70 + Math.random() * Math.max(1, h - 70),
+            y: flying ? Math.max(70, root.height * 0.42) : Math.max(48, root.height - 166),
             flying: flying,
+            direction: Math.random() < 0.5 ? -1 : 1,
             name: petNames[Math.floor(Math.random() * petNames.length)],
             mood: moods[Math.floor(Math.random() * moods.length)],
             phase: Math.random() * 6.28,
-            speed: 0.65 + Math.random() * 1.15,
-            scale: 0.82 + Math.random() * 0.32
+            speed: 0.65 + Math.random() * 0.55,
+            scale: 1.08
         })
         nextId += 1
         
@@ -233,11 +234,12 @@ PanelWindow {
                 fillMode: Image.PreserveAspectFit
                 smooth: true
                 mipmap: true
+                mirror: companions.get(hitTarget.index).direction < 0 && !companions.get(hitTarget.index).flying
                 scale: companions.get(hitTarget.index).scale *
-                       (1 + Math.sin(companions.get(hitTarget.index).phase * 2) * 0.025)
+                       (1 + Math.sin(companions.get(hitTarget.index).phase * 2) * 0.018)
                 rotation: companions.get(hitTarget.index).flying
                           ? Math.sin(companions.get(hitTarget.index).phase) * 4
-                          : Math.sin(companions.get(hitTarget.index).phase * 0.5) * 1.2
+                          : Math.sin(companions.get(hitTarget.index).phase * 1.4) * 1.1
             }
 
             Text {
@@ -301,22 +303,32 @@ PanelWindow {
                 var phase = p.phase + 0.055 * p.speed * settings.movementSpeed * moodPace
                 var x = p.x
                 var y = p.y
-                var direction = 1
+                var direction = p.direction
 
                 if (p.flying) {
                     x += Math.sin(phase * 0.8) * p.speed * 1.8
                     y += Math.sin(phase * 1.7) * p.speed * 1.25 - 0.22
                 } else {
-                    x += Math.sin(phase * 0.55) * p.speed * 0.8
-                    y += Math.sin(phase * 1.3) * 0.22
+                    x += direction * p.speed * 0.48
+                    y = Math.max(48, root.height - 166 + Math.sin(phase * 2.0) * 0.6)
+                    if (x < 8) {
+                        x = 8
+                        direction = 1
+                    } else if (x > root.width - 136) {
+                        x = root.width - 136
+                        direction = -1
+                    }
                 }
 
-                if (x < 4 || x > root.width - 132)
-                    x = Math.max(4, Math.min(root.width - 100, x))
-                if (y < 48 || y > root.height - 145)
-                    y = Math.max(48, Math.min(root.height - 105, y))
+                if (p.flying) {
+                    if (x < 4 || x > root.width - 132)
+                        x = Math.max(4, Math.min(root.width - 100, x))
+                    if (y < 48 || y > root.height - 145)
+                        y = Math.max(48, Math.min(root.height - 105, y))
+                }
 
                 companions.setProperty(i, "phase", phase)
+                companions.setProperty(i, "direction", direction)
                 companions.setProperty(i, "x", x)
                 companions.setProperty(i, "y", y)
             }
@@ -500,9 +512,7 @@ PanelWindow {
     }
 
     Component.onCompleted: {
+        // Start with one companion, as a traditional Shimeji does.
         addCompanion("cat", false)
-        addCompanion("dog", false)
-        addCompanion("frog", false)
-        addCompanion("cat", true)
     }
 }
