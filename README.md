@@ -2,14 +2,14 @@
 
 A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively group of tiny animated companions, including the signature black cat with a working visual jetpack.
 
-**Release:** 0.2.0  
+**Release:** 0.3.0  
 **Plugin ID:** `caelestia-desktop-companions`  
 **Runtime:** Caelestia KDE / Quickshell / Plasma 6 Wayland
 
 ## What's included
 
 - **20 companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, and unicorn.
-- **Jetpack black cat:** visible backpack, animated exhaust, and floating flight movement.
+- **Jetpack black cat:** its own illustrated atlas cell, detailed metal backpack, bright exhaust flame, and floating flight movement.
 - **Individual personalities:** randomized names and moods; sleepy pets move more slowly and blink with sleepy eyes.
 - **Animated movement:** independent wandering, bobbing, flight, and idle variation.
 - **Companion collection:** up to 16 pets at once, with a species picker and random companion button.
@@ -19,7 +19,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively 
 - **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
 - **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
 
-Characters are drawn locally with Qt Quick Canvas. This release adds distinct species markings and silhouettes while keeping the plugin source-only and lightweight; it does not yet use imported Shimeji sprite packs.
+Characters now use a hand-authored 21-cell SVG sprite atlas with individual silhouettes, layered shading, face details, species markings, and a dedicated jetpack-cat illustration. Quickshell animates each sprite with independent bobbing, scale, and tilt; the source remains local and self-contained.
 
 ## Install
 
@@ -71,7 +71,7 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 
 ## Validation status
 
-GitHub Actions checks the manifest, expected QML components, companion roster, interaction hooks, and source layout. `qmllint` is run by the test script when installed.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmllint` is run by the test script when installed.
 
 CI source checks are not a substitute for a runtime test on your exact Caelestia / Quickshell version. The plugin still needs a live desktop smoke test for rendering, click-through behavior, dragging, and reload persistence.
 
