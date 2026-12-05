@@ -12,7 +12,7 @@ from pathlib import Path
 manifest = json.loads(Path("metadata.json").read_text())
 assert manifest["id"] == "caelestia-desktop-companions"
 assert manifest["type"] == "quickshell"
-assert manifest["version"] == "0.3.0"
+assert manifest["version"] == "0.4.0"
 assert manifest["license"] == "GPL-3.0-or-later"
 assert Path("main.qml").is_file()
 assert Path("LICENSE").is_file()
