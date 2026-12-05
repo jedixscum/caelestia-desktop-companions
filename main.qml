@@ -268,18 +268,18 @@ PanelWindow {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onPressed: {
+                onPressed: function(mouse) {
                     hitTarget.pressX = mouse.x
                     hitTarget.pressY = mouse.y
                 }
-                onPositionChanged: {
+                onPositionChanged: function(mouse) {
                     if (pressed) {
                         root.moveCompanion(hitTarget.index,
                                            mouse.x - hitTarget.pressX,
                                            mouse.y - hitTarget.pressY)
                     }
                 }
-                onClicked: {
+                onClicked: function(mouse) {
                     if (mouse.button === Qt.RightButton)
                         companions.remove(hitTarget.index)
                     else
