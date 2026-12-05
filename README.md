@@ -2,7 +2,7 @@
 
 A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively group of tiny animated companions, including the signature black cat with a working visual jetpack.
 
-**Release:** 0.3.0  
+**Release:** 0.4.0  
 **Plugin ID:** `caelestia-desktop-companions`  
 **Runtime:** Caelestia KDE / Quickshell / Plasma 6 Wayland
 
@@ -19,7 +19,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively 
 - **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
 - **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
 
-Characters now use a hand-authored 21-cell SVG sprite atlas with individual silhouettes, layered shading, face details, species markings, and a dedicated jetpack-cat illustration. Quickshell animates each sprite with independent bobbing, scale, and tilt; the source remains local and self-contained.
+The 21-cell sprite atlas now gives the standard cat a custom, softly shaded illustrated kitten sprite; the other 19 species and the dedicated jetpack-cat artwork remain in the atlas. Quickshell animates each sprite with independent bobbing, scale, and tilt. All artwork stays local and self-contained.
 
 ## Install
 
