@@ -1,0 +1,27 @@
+name: Validate plugin source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and source structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("metadata.json").read_text())
+          assert manifest["id"] == "caelestia-desktop-companions"
+          assert manifest["type"] == "quickshell"
+          assert Path("main.qml").is_file()
+          assert Path("LICENSE").is_file()
+          print("Plugin source structure looks good.")
+          PY
+      - name: Run project checks
+        run: bash tests/check-qml.sh
