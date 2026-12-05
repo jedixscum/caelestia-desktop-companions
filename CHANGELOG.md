@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Replaced the basic Canvas-drawn blobs with a custom 21-cell SVG sprite atlas.
+- Added distinct illustrated silhouettes, shaded bodies, outlined features, expressive faces, species markings, and cheek highlights.
+- Added a dedicated jetpack-cat illustration with a detailed backpack and flame exhaust.
+- Reworked pet rendering around Qt Quick Image clipping, smooth scaling, and independent idle bob/tilt animation.
+- Added automated SVG XML, sprite-count, and unique-gradient-ID validation.
+
+
 ## 0.2.0
 
 - Expanded the roster from 11 to 20 companion species.
