@@ -152,6 +152,9 @@ PanelWindow {
         property bool showNames: true
         property bool ambientEffects: true
         property real movementSpeed: 1.0
+        onPetsVisibleChanged: canvas.requestPaint()
+        onShowNamesChanged: canvas.requestPaint()
+        onAmbientEffectsChanged: canvas.requestPaint()
     }
 
     ListModel {
