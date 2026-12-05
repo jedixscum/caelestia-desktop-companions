@@ -21,6 +21,7 @@ PanelWindow {
     // the companion hitboxes and the small control strip.
     mask: Region {
         Region { item: toolbar }
+        Region { item: speciesPanel }
         Region {
             x: companions.count > 0 ? companions.get(0).x : 0
             y: companions.count > 0 ? companions.get(0).y : 0
@@ -441,6 +442,14 @@ PanelWindow {
             spacing: 7
 
             Rectangle {
+                width: 76
+                height: 30
+                radius: 15
+                color: chooseFriend.containsMouse ? "#596b83" : "#39475c"
+                Text { anchors.centerIn: parent; text: "Choose"; color: "white"; font.pixelSize: 12 }
+                MouseArea { id: chooseFriend; anchors.fill: parent; hoverEnabled: true; onClicked: speciesPanel.visible = !speciesPanel.visible }
+            }
+            Rectangle {
                 width: 104
                 height: 30
                 radius: 15
@@ -463,6 +472,54 @@ PanelWindow {
                 color: hideButton.containsMouse ? "#a54b55" : "#743c49"
                 Text { anchors.centerIn: parent; text: "×"; color: "white"; font.pixelSize: 19 }
                 MouseArea { id: hideButton; anchors.fill: parent; hoverEnabled: true; onClicked: root.visible = false }
+            }
+        }
+    }
+
+
+    Rectangle {
+        id: speciesPanel
+        z: 11
+        visible: false
+        anchors.top: toolbar.bottom
+        anchors.right: toolbar.right
+        anchors.topMargin: 8
+        width: 278
+        height: 148
+        radius: 16
+        color: "#ee202431"
+        border.color: "#667b8da8"
+
+        Grid {
+            anchors.fill: parent
+            anchors.margins: 9
+            columns: 3
+            spacing: 6
+
+            Repeater {
+                model: root.species
+                delegate: Rectangle {
+                    required property string modelData
+                    width: 80
+                    height: 29
+                    radius: 9
+                    color: speciesButton.containsMouse ? "#596b83" : "#39475c"
+                    Text {
+                        anchors.centerIn: parent
+                        text: modelData.charAt(0).toUpperCase() + modelData.slice(1)
+                        color: "white"
+                        font.pixelSize: 11
+                    }
+                    MouseArea {
+                        id: speciesButton
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            root.addCompanion(modelData, false)
+                            speciesPanel.visible = false
+                        }
+                    }
+                }
             }
         }
     }
