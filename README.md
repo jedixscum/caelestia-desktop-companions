@@ -71,7 +71,7 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 
 ## Validation status
 
-GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmllint` is run by the test script when installed.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmlformat` parses both QML entry points when installed.
 
 CI source checks are not a substitute for a runtime test on your exact Caelestia / Quickshell version. The plugin still needs a live desktop smoke test for rendering, click-through behavior, dragging, and reload persistence.
 
