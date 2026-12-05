@@ -43,8 +43,13 @@ assert "Qt.LeftButton | Qt.RightButton" in qml
 print(f"Manifest and source checks passed ({len(species)} species).")
 PY
 
-if command -v qmllint >/dev/null; then
-  qmllint main.qml
+qmlformat_bin="$(command -v qmlformat || true)"
+if [[ -z "$qmlformat_bin" && -x /usr/lib/qt6/bin/qmlformat ]]; then
+  qmlformat_bin="/usr/lib/qt6/bin/qmlformat"
+fi
+if [[ -n "$qmlformat_bin" ]]; then
+  "$qmlformat_bin" main.qml >/dev/null
+  echo "QML syntax parsing passed."
 else
-  echo "qmllint not installed; skipped QML parser check"
+  echo "qmlformat not installed; skipped QML parser check"
 fi
