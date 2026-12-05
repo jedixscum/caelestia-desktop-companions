@@ -2,7 +2,7 @@
 
 A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively group of tiny animated companions, including the signature black cat with a working visual jetpack.
 
-**Release:** 0.3.0  
+**Release:** 0.4.0  
 **Plugin ID:** `caelestia-desktop-companions`  
 **Runtime:** Caelestia KDE / Quickshell / Plasma 6 Wayland
 
@@ -19,7 +19,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively 
 - **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
 - **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
 
-Characters now use a hand-authored 21-cell SVG sprite atlas with individual silhouettes, layered shading, face details, species markings, and a dedicated jetpack-cat illustration. Quickshell animates each sprite with independent bobbing, scale, and tilt; the source remains local and self-contained.
+The 21-cell atlas now uses custom, softly shaded kitten artwork for the standard cat. The other 19 species and dedicated jetpack-cat artwork remain intact. A separate `premium-shimeji/` folder also provides a lightweight single-kitten alternative; do not run both full-screen overlays together.
 
 ## Install
 
@@ -71,7 +71,7 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 
 ## Validation status
 
-GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmllint` is run by the test script when installed.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmlformat` parses both QML entry points when installed.
 
 CI source checks are not a substitute for a runtime test on your exact Caelestia / Quickshell version. The plugin still needs a live desktop smoke test for rendering, click-through behavior, dragging, and reload persistence.
 

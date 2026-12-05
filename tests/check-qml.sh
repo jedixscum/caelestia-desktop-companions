@@ -12,12 +12,24 @@ from pathlib import Path
 manifest = json.loads(Path("metadata.json").read_text())
 assert manifest["id"] == "caelestia-desktop-companions"
 assert manifest["type"] == "quickshell"
-assert manifest["version"] == "0.3.0"
+assert manifest["version"] == "0.4.0"
 assert manifest["license"] == "GPL-3.0-or-later"
 assert Path("main.qml").is_file()
 assert Path("LICENSE").is_file()
 assert Path("icon.svg").is_file()
 assert Path("assets/pets/companions.svg").is_file()
+assert Path("premium-shimeji/metadata.json").is_file()
+premium = json.loads(Path("premium-shimeji/metadata.json").read_text())
+assert premium["id"] == "desktop-companions"
+assert premium["type"] == "quickshell"
+assert premium["version"] == "0.4.0"
+assert Path("premium-shimeji/main.qml").is_file()
+assert Path("premium-shimeji/assets/pets/cream-kitten.svg").is_file()
+ET.parse("premium-shimeji/assets/pets/cream-kitten.svg")
+premium_qml = Path("premium-shimeji/main.qml").read_text()
+for token in ("ShellRoot", "PersistentProperties", "PanelWindow", "WlrLayershell.layer",
+              "mask: Region", "MouseArea", "wanderTimer", "Qt.RightButton"):
+    assert token in premium_qml, f"missing premium kitten feature: {token}"
 
 atlas = ET.parse("assets/pets/companions.svg").getroot()
 ns = {"svg": "http://www.w3.org/2000/svg"}
@@ -59,7 +71,8 @@ if [[ -z "$qmlformat_bin" && -x /usr/lib/qt6/bin/qmlformat ]]; then
 fi
 if [[ -n "$qmlformat_bin" ]]; then
   "$qmlformat_bin" main.qml >/dev/null
-  echo "QML syntax parsing passed."
+  "$qmlformat_bin" premium-shimeji/main.qml >/dev/null
+  echo "Both QML entry points passed syntax parsing."
 else
   echo "qmlformat not installed; skipped QML parser check"
 fi

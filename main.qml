@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Source-only desktop companions. All characters are drawn locally with Canvas.
+// Source-only desktop companions. Character artwork is bundled in the local SVG atlas.
 PanelWindow {
     id: root
     visible: true
