@@ -41,6 +41,7 @@ Stop the test instance with Ctrl+C. Do not run a second copy alongside an instal
 
 - Click a companion: toggle jetpack flight (all species use a playful float/bounce effect).
 - Drag: reposition a companion.
+- **Choose**: open the species picker and spawn a specific companion.
 - **＋ Friend**: spawn a random species.
 - **Jetpack cat**: spawn the signature black cat with flight enabled.
 - **×**: hide the overlay (restart/reload the plugin to show it again).
