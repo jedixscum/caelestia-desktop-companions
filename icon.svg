@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#29243d"/>
+      <stop offset="1" stop-color="#151b2b"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset="1" stop-color="#ff793f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
+  <path d="M36 83 27 105l18-8 8-14M92 83l9 22-18-8-8-14" fill="url(#flame)"/>
+  <path d="m30 45 4-24 20 15q10-5 20 0l20-15 4 24q8 12 2 29-9 25-38 25T26 74q-6-17 4-29Z" fill="#24242d" stroke="#a9b4ca" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m44 60 5 2m30-2-5 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M59 73q5 5 10 0" fill="none" stroke="#f1a7b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M25 58 12 54m15 14-14 3m90-13 13-4m-15 18 14 3" stroke="#a9b4ca" stroke-width="2" stroke-linecap="round"/>
+  <rect x="17" y="64" width="11" height="24" rx="4" fill="#8797ad"/>
+  <rect x="100" y="64" width="11" height="24" rx="4" fill="#8797ad"/>
+  <path d="M64 90v17" stroke="#8797ad" stroke-width="3" stroke-linecap="round"/>
+</svg>
