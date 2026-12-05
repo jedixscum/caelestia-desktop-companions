@@ -152,10 +152,7 @@ PanelWindow {
         property bool showNames: true
         property bool ambientEffects: true
         property real movementSpeed: 1.0
-        onPetsVisibleChanged: 
-        onShowNamesChanged: 
-        onAmbientEffectsChanged: 
-    }
+}
 
     ListModel {
         id: companions
