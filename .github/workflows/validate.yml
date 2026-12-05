@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
       - name: Validate manifest and source structure
         run: |
           python - <<'PY'
@@ -19,9 +23,11 @@ jobs:
           manifest = json.loads(Path("metadata.json").read_text())
           assert manifest["id"] == "caelestia-desktop-companions"
           assert manifest["type"] == "quickshell"
+          assert manifest["version"] == "0.2.0"
           assert Path("main.qml").is_file()
           assert Path("LICENSE").is_file()
-          print("Plugin source structure looks good.")
+          assert Path("icon.svg").is_file()
+          print("Plugin manifest and source structure are valid.")
           PY
       - name: Run project checks
         run: bash tests/check-qml.sh
