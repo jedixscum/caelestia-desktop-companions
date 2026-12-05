@@ -3,19 +3,46 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 command -v python >/dev/null
+
 python - <<'PY'
 import json
 from pathlib import Path
-m = json.loads(Path("metadata.json").read_text())
-assert m["id"] == "caelestia-desktop-companions"
-assert m["type"] == "quickshell"
-assert m["version"]
+
+manifest = json.loads(Path("metadata.json").read_text())
+assert manifest["id"] == "caelestia-desktop-companions"
+assert manifest["type"] == "quickshell"
+assert manifest["version"] == "0.2.0"
+assert manifest["license"] == "GPL-3.0-or-later"
 assert Path("main.qml").is_file()
+assert Path("LICENSE").is_file()
+assert Path("icon.svg").is_file()
+
 qml = Path("main.qml").read_text()
-for token in ("PanelWindow", "ListModel", "Canvas", "jetpack", "MouseArea"):
-    assert token in qml, f"missing expected QML token: {token}"
-print("metadata and QML smoke checks passed")
+required = (
+    "PanelWindow", "PersistentProperties", "ListModel", "Canvas",
+    "jetpack", "MouseArea", "Region", "settingsPanel",
+    "settings.petsVisible", "settings.movementSpeed",
+    "settings.ambientEffects", "settings.showNames",
+    "Qt.RightButton", "companions.clear()",
+)
+for token in required:
+    assert token in qml, f"missing expected QML feature: {token}"
+
+species = (
+    "cat", "dog", "fox", "bunny", "frog", "duck", "ghost", "slime",
+    "penguin", "dragon", "robot", "raccoon", "owl", "capybara",
+    "red-panda", "axolotl", "bee", "bat", "panda", "unicorn",
+)
+for pet in species:
+    assert f'"{pet}"' in qml, f"missing species: {pet}"
+
+assert qml.count("companions.get(") >= 16
+assert "running: !settings.paused && settings.petsVisible" in qml
+assert "https://" not in qml, "runtime QML should not fetch remote assets"
+assert "Qt.LeftButton | Qt.RightButton" in qml
+print(f"Manifest and source checks passed ({len(species)} species).")
 PY
+
 if command -v qmllint >/dev/null; then
   qmllint main.qml
 else
