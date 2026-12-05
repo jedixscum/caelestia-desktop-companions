@@ -485,7 +485,7 @@ PanelWindow {
         anchors.right: toolbar.right
         anchors.topMargin: 8
         width: 278
-        height: 148
+        height: 156
         radius: 16
         color: "#ee202431"
         border.color: "#667b8da8"
