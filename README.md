@@ -1,33 +1,41 @@
 # Caelestia Desktop Companions
 
-A source-first Quickshell desktop-pet plugin for Caelestia KDE. Tiny companions wander, hop, nap, react to clicks, and (for the signature black cat) fly around with a jetpack.
+A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively group of tiny animated companions, including the signature black cat with a working visual jetpack.
 
-> Early development preview. The first release is a functional prototype; compatibility with the exact Nexus source-installer path and your installed Caelestia build still needs a local smoke test.
+**Release:** 0.2.0  
+**Plugin ID:** `caelestia-desktop-companions`  
+**Runtime:** Caelestia KDE / Quickshell / Plasma 6 Wayland
 
-## Current prototype
+## What's included
 
-- Transparent, full-screen Quickshell overlay.
-- Several companion species: cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot.
-- Up to 16 companions at once, with independent movement.
-- Autonomous wandering, bouncing, occasional idle pauses and jetpack flight.
-- Click a companion to toggle its flight state; drag companions around.
-- Small on-screen controls to add a random friend, add the jetpack cat, and hide the overlay.
-- No network access, telemetry, external services, or binary dependencies.
+- **20 companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, and unicorn.
+- **Jetpack black cat:** visible backpack, animated exhaust, and floating flight movement.
+- **Individual personalities:** randomized names and moods; sleepy pets move more slowly and blink with sleepy eyes.
+- **Animated movement:** independent wandering, bobbing, flight, and idle variation.
+- **Companion collection:** up to 16 pets at once, with a species picker and random companion button.
+- **Direct interaction:** drag pets to reposition them, left-click to toggle flight, and right-click to dismiss an individual pet.
+- **Quick controls:** pause/resume, show/hide pets without closing the overlay, and a compact settings panel.
+- **Persistent preferences:** pause state, visibility, name labels, ambient sparkles, and movement speed survive Quickshell config reloads.
+- **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
+- **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
 
-## Install from source
+Characters are drawn locally with Qt Quick Canvas. This release adds distinct species markings and silhouettes while keeping the plugin source-only and lightweight; it does not yet use imported Shimeji sprite packs.
 
-The plugin is structured as a standalone Quickshell source plugin with a root `metadata.json` and `main.qml`.
+## Install
 
-1. Open Caelestia Nexus → Settings → Plugins.
-2. Use the source/repository installation option (if present in your installed Nexus build).
-3. Enter `https://github.com/jedixscum/caelestia-desktop-companions`.
-4. Install/enable **Caelestia Desktop Companions**.
+### Nexus / community plugin store
 
-If your Nexus version only accepts repositories listed in the community store, this personal repository will not appear there automatically. The store is maintained separately at https://github.com/caelestia-kde/plugins; a store listing requires a separate contribution/merge there. Do not replace your existing Shimeji plugin.
+The Caelestia community store is maintained separately at [caelestia-kde/plugins](https://github.com/caelestia-kde/plugins). A plugin appears in Nexus's official browser only after its store contribution is reviewed and merged. This repository by itself does not force-add an entry to the official store.
 
-### Manual source smoke test
+If your Nexus build supports adding a custom Git source, use:
 
-Clone the repository and launch the QML entry with Quickshell in a test session:
+`https://github.com/jedixscum/caelestia-desktop-companions`
+
+If Nexus only reads the official community index, use the manual test below until the store contribution is accepted.
+
+### Manual test
+
+From a terminal:
 
 ```sh
 git clone https://github.com/jedixscum/caelestia-desktop-companions.git
@@ -35,27 +43,45 @@ cd caelestia-desktop-companions
 quickshell -p ./main.qml
 ```
 
-Stop the test instance with Ctrl+C. Do not run a second copy alongside an installed copy.
+Stop the test instance with Ctrl+C. Do not start a second copy if the plugin is already loaded by your shell.
 
 ## Controls
 
-- Click a companion: toggle jetpack flight (all species use a playful float/bounce effect).
-- Drag: reposition a companion.
-- **Choose**: open the species picker and spawn a specific companion.
-- **＋ Friend**: spawn a random species.
-- **Jetpack cat**: spawn the signature black cat with flight enabled.
-- **×**: hide the overlay (restart/reload the plugin to show it again).
+| Control | Action |
+| --- | --- |
+| Choose | Open the 20-species picker and spawn the selected pet |
+| ＋ Friend | Spawn a random companion |
+| Jetpack cat | Spawn a flying black cat |
+| Pause / play | Pause or resume autonomous movement |
+| Gear | Open the settings panel |
+| Circle | Hide or show all pets while leaving the toolbar available |
+| Left-click a pet | Toggle its flight state |
+| Drag a pet | Reposition it |
+| Right-click a pet | Remove that pet |
+
+The settings panel toggles name labels and ambient sparkles, adjusts movement speed, clears all pets, and closes itself.
 
 ## Compatibility and safety
 
-- Target: Caelestia KDE port on KDE Plasma 6 Wayland with Quickshell.
-- The plugin is an ordinary user-space QML overlay; it does not install KWin effects, change window rules, or require root. Its input mask is limited to companion hitboxes and the control strip so ordinary desktop clicks pass through elsewhere.
-- Overlay input behavior varies by compositor/Quickshell version. If it intercepts desktop clicks or fails to render, disable it in Nexus and report the shell/Quickshell versions plus logs.
-- The plugin does not currently integrate with or import Shimeji assets. It is designed to coexist with Shimeji, but avoid enabling two full-screen pet overlays if they conflict.
+- Target: Caelestia KDE on KDE Plasma 6 Wayland with Quickshell.
+- The plugin runs as the current user. It does not install KWin effects, change system settings, or require elevated privileges.
+- The full-screen panel uses a Quickshell input mask so desktop clicks outside companion and control hitboxes should pass through.
+- Input-region behavior can vary by compositor and Quickshell version. If the overlay intercepts desktop clicks or does not render, disable the plugin and inspect the Quickshell logs.
+- The plugin does not import or replace Shimeji assets. Avoid running multiple full-screen pet overlays if they conflict.
+
+## Validation status
+
+GitHub Actions checks the manifest, expected QML components, companion roster, interaction hooks, and source layout. `qmllint` is run by the test script when installed.
+
+CI source checks are not a substitute for a runtime test on your exact Caelestia / Quickshell version. The plugin still needs a live desktop smoke test for rendering, click-through behavior, dragging, and reload persistence.
 
 ## Development
 
-The current renderer uses Canvas-drawn vector-style characters so the initial source install has no external asset downloads. The project is intentionally structured so original sprite sheets and additional animation packs can be added later.
+Run the local checks with:
+
+```sh
+bash tests/check-qml.sh
+```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
