@@ -11,7 +11,7 @@ This is an optional standalone Caelestia / Quickshell plugin folder in this repo
 - Drag Mochi anywhere on the current monitor
 - Left-click to hop; right-click or double-click for the menu
 - Pause/resume wandering, toggle the name label, and cycle companion size
-- Persistent preferences through Qt Settings
+- Preferences preserved through Quickshell PersistentProperties
 - No background daemon, web runtime, network access, or extra native plugin
 
 ## Install
