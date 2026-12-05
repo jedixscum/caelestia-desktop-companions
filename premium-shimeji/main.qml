@@ -1,12 +1,11 @@
 import QtQuick
-import Qt.labs.settings
 import Quickshell
 import Quickshell.Wayland
 
 ShellRoot {
-    Settings {
+    PersistentProperties {
         id: preferences
-        category: "CaelestiaDesktopCompanions"
+        reloadableId: "caelestiaDesktopCompanionsStandalone"
         property bool wandering: true
         property bool nameVisible: false
         property int petSize: 176
