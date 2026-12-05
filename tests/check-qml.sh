@@ -27,8 +27,8 @@ assert Path("premium-shimeji/main.qml").is_file()
 assert Path("premium-shimeji/assets/pets/cream-kitten.svg").is_file()
 ET.parse("premium-shimeji/assets/pets/cream-kitten.svg")
 premium_qml = Path("premium-shimeji/main.qml").read_text()
-for token in ("ShellRoot", "PanelWindow", "WlrLayershell.layer", "mask: Region",
-              "MouseArea", "wanderTimer", "Qt.RightButton"):
+for token in ("ShellRoot", "PersistentProperties", "PanelWindow", "WlrLayershell.layer",
+              "mask: Region", "MouseArea", "wanderTimer", "Qt.RightButton"):
     assert token in premium_qml, f"missing premium kitten feature: {token}"
 
 atlas = ET.parse("assets/pets/companions.svg").getroot()
