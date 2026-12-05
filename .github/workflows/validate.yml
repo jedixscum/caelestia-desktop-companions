@@ -23,10 +23,11 @@ jobs:
           manifest = json.loads(Path("metadata.json").read_text())
           assert manifest["id"] == "caelestia-desktop-companions"
           assert manifest["type"] == "quickshell"
-          assert manifest["version"] == "0.2.0"
+          assert manifest["version"] == "0.3.0"
           assert Path("main.qml").is_file()
           assert Path("LICENSE").is_file()
           assert Path("icon.svg").is_file()
+          assert Path("assets/pets/companions.svg").is_file()
           print("Plugin manifest and source structure are valid.")
           PY
       - name: Install Qt QML parser
