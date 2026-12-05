@@ -6,20 +6,28 @@ command -v python >/dev/null
 
 python - <<'PY'
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 manifest = json.loads(Path("metadata.json").read_text())
 assert manifest["id"] == "caelestia-desktop-companions"
 assert manifest["type"] == "quickshell"
-assert manifest["version"] == "0.2.0"
+assert manifest["version"] == "0.3.0"
 assert manifest["license"] == "GPL-3.0-or-later"
 assert Path("main.qml").is_file()
 assert Path("LICENSE").is_file()
 assert Path("icon.svg").is_file()
+assert Path("assets/pets/companions.svg").is_file()
+
+atlas = ET.parse("assets/pets/companions.svg").getroot()
+ns = {"svg": "http://www.w3.org/2000/svg"}
+assert len(atlas.findall("svg:g", ns)) == 21
+ids = [node.attrib["id"] for node in atlas.iter() if "id" in node.attrib]
+assert len(ids) == len(set(ids)), "SVG IDs must be unique"
 
 qml = Path("main.qml").read_text()
 required = (
-    "PanelWindow", "PersistentProperties", "ListModel", "Canvas",
+    "PanelWindow", "PersistentProperties", "ListModel", "Image", "sourceClipRect",
     "jetpack", "MouseArea", "Region", "settingsPanel",
     "settings.petsVisible", "settings.movementSpeed",
     "settings.ambientEffects", "settings.showNames",
@@ -38,6 +46,8 @@ for pet in species:
 
 assert qml.count("companions.get(") >= 16
 assert "running: !settings.paused && settings.petsVisible" in qml
+assert "assets/pets/companions.svg" in qml
+assert "root.spriteIndex(hitTarget.index)" in qml
 assert "https://" not in qml, "runtime QML should not fetch remote assets"
 assert "Qt.LeftButton | Qt.RightButton" in qml
 print(f"Manifest and source checks passed ({len(species)} species).")
