@@ -1,0 +1,15 @@
+{
+  "id": "desktop-companions",
+  "name": "Desktop Companions",
+  "version": "0.4.0",
+  "type": "quickshell",
+  "author": { "name": "jedixscum" },
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/jedixscum/caelestia-desktop-companions",
+  "homepage": "https://github.com/jedixscum/caelestia-desktop-companions",
+  "icon": "assets/pets/cream-kitten.svg",
+  "mediaurl": "assets/pets/cream-kitten.svg",
+  "keywords": ["desktop pet", "shimeji", "animated cat", "companion", "quickshell", "caelestia"],
+  "shell-compat": { "min": "2.3" },
+  "restart": false
+}
