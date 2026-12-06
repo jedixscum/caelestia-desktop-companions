@@ -231,9 +231,11 @@ PanelWindow {
                 width: 128
                 height: 128
                 source: Qt.resolvedUrl("assets/pets/companions.svg")
-                sourceSize: Qt.size(640, 640)
+                sourceSize: Qt.size(640, 2560)
                 sourceClipRect: {
-                    var cell = root.spriteIndex(hitTarget.index)
+                    var speciesCell = root.spriteIndex(hitTarget.index)
+                    var frame = Math.floor((companions.get(hitTarget.index).phase * 2.0) % 4)
+                    var cell = speciesCell * 4 + frame
                     return Qt.rect((cell % 5) * 128, Math.floor(cell / 5) * 128, 128, 128)
                 }
                 fillMode: Image.PreserveAspectFit
