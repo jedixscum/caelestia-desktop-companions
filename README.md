@@ -2,7 +2,7 @@
 
 A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a collection of Shimeji-style desktop companions, including the signature black cat with a visual jetpack.
 
-**Release:** 0.4.0  
+**Release:** 0.5.0  
 **Plugin ID:** `caelestia-desktop-companions`  
 **Runtime:** Caelestia KDE / Quickshell / Plasma 6 Wayland
 
@@ -11,7 +11,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a collect
 - **24 selectable companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, unicorn, mushroom, demon, alien, and drone.
 - **Jetpack black cat:** a dedicated illustrated atlas cell with a metal backpack, exhaust flame, and floating flight movement.
 - **Individual personalities:** randomized names and moods; sleepy companions move more slowly.
-- **Animated movement:** independent wandering, bobbing, flight, and idle variation.
+- **Four-frame idle animation:** every companion has a four-cell idle loop, combined with independent wandering, bobbing, and flight movement.
 - **Companion collection:** up to 16 pets at once, with a species picker and random companion button.
 - **Direct interaction:** drag pets to reposition them, left-click to toggle flight, and right-click to dismiss an individual pet.
 - **Quick controls:** pause/resume, show/hide pets, and a compact settings panel.
@@ -67,7 +67,7 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 
 ## Validation
 
-GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite IDs, all 25 atlas cells, the full companion roster, and interaction hooks. CI source checks are not a substitute for a live desktop smoke test on your exact Caelestia / Quickshell version.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite IDs, all 100 animation frames (25 characters × 4 frames), the full companion roster, and interaction hooks. CI source checks are not a substitute for a live desktop smoke test on your exact Caelestia / Quickshell version.
 
 Run local checks with:
 
