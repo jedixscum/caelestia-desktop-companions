@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - ".github/workflows/import-shimeji-cat.yml"
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -17,9 +20,10 @@ jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out main branch for the asset import
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Download and validate packaged Shimeji Cat
