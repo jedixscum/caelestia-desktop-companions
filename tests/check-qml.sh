@@ -33,7 +33,7 @@ for token in ("ShellRoot", "PersistentProperties", "PanelWindow", "WlrLayershell
 
 atlas = ET.parse("assets/pets/companions.svg").getroot()
 ns = {"svg": "http://www.w3.org/2000/svg"}
-assert len(atlas.findall("svg:g", ns)) == 21
+assert len(atlas.findall("svg:g", ns)) == 25
 ids = [node.attrib["id"] for node in atlas.iter() if "id" in node.attrib]
 assert len(ids) == len(set(ids)), "SVG IDs must be unique"
 
@@ -51,7 +51,7 @@ for token in required:
 species = (
     "cat", "dog", "fox", "bunny", "frog", "duck", "ghost", "slime",
     "penguin", "dragon", "robot", "raccoon", "owl", "capybara",
-    "red-panda", "axolotl", "bee", "bat", "panda", "unicorn",
+    "red-panda", "axolotl", "bee", "bat", "panda", "unicorn", "mushroom", "demon", "alien", "drone",
 )
 for pet in species:
     assert f'"{pet}"' in qml, f"missing species: {pet}"
