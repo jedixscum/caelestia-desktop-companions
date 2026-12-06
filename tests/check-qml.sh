@@ -24,11 +24,19 @@ assert premium["id"] == "desktop-companions"
 assert premium["type"] == "quickshell"
 assert premium["version"] == "0.4.0"
 assert Path("premium-shimeji/main.qml").is_file()
-assert Path("premium-shimeji/assets/pets/cream-kitten.svg").is_file()
-ET.parse("premium-shimeji/assets/pets/cream-kitten.svg")
-premium_qml = Path("premium-shimeji/main.qml").read_text()
-for token in ("ShellRoot", "PersistentProperties", "PanelWindow", "WlrLayershell.layer",
-              "mask: Region", "MouseArea", "wanderTimer", "Qt.RightButton"):
+assert Path("premium-shimeji/ShimejiCat.qml").is_file()
+assert Path("premium-shimeji/ShimejiSprite.qml").is_file()
+assert Path("premium-shimeji/sprites/shime1.png").is_file()
+assert Path("premium-shimeji/tests/validate-assets.sh").is_file()
+
+premium_qml = Path("premium-shimeji/ShimejiCat.qml").read_text()
+premium_sprite_qml = Path("premium-shimeji/ShimejiSprite.qml").read_text()
+for token in ("ShellScreen", "PersistentProperties", "Repeater", "spritePath", "playArea"):
+    assert token in premium_qml, f"missing premium kitten feature: {token}"
+for token in ("animFrame", "walkRandom", "eatDonut", "FrameAnimation", "MouseArea"):
+    assert token in premium_sprite_qml, f"missing premium sprite feature: {token}"
+
+#
     assert token in premium_qml, f"missing premium kitten feature: {token}"
 
 atlas = ET.parse("assets/pets/companions.svg").getroot()
@@ -61,7 +69,10 @@ assert qml.count("companions.get(") >= 16
 assert "running: !settings.paused && settings.petsVisible" in qml
 assert "assets/pets/companions.svg" in qml
 assert "Qt.size(640, 2560)" in qml
+assert "Qt.size(640, 2560)" in qml
 assert "root.spriteIndex(hitTarget.index)" in qml
+assert "speciesCell * 4 + frame" in qml
+assert "Math.floor((companions.get(hitTarget.index).phase * 2.0) % 4)" in qml
 assert "speciesCell * 4 + frame" in qml
 assert "Math.floor((companions.get(hitTarget.index).phase * 2.0) % 4)" in qml
 assert "https://" not in qml, "runtime QML should not fetch remote assets"
