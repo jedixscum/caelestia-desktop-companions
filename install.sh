@@ -28,5 +28,5 @@ cp -a "$source_dir/metadata.json" "$source_dir/main.qml" \
 
 printf '\nInstalled Caelestia Desktop Companions.\n'
 printf 'Plugin directory: %s\n' "$destination"
-printf 'Included companions: 20 species + jetpack cat.\n'
+printf 'Included companions: 24 species + jetpack cat (four-frame idle animation).\n'
 printf 'Next: enable “Caelestia Desktop Companions” in Caelestia Plugins.\n'
