@@ -1,6 +1,6 @@
 # Caelestia Desktop Companions
 
-A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively group of tiny animated companions, including the signature black cat with a working visual jetpack.
+A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a collection of Shimeji-style desktop companions, including the signature black cat with a visual jetpack.
 
 **Release:** 0.4.0  
 **Plugin ID:** `caelestia-desktop-companions`  
@@ -8,42 +8,38 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a lively 
 
 ## What's included
 
-- **20 companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, and unicorn.
-- **Jetpack black cat:** its own illustrated atlas cell, detailed metal backpack, bright exhaust flame, and floating flight movement.
-- **Individual personalities:** randomized names and moods; sleepy pets move more slowly and blink with sleepy eyes.
+- **20 selectable companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, and unicorn.
+- **Jetpack black cat:** a dedicated illustrated atlas cell with a metal backpack, exhaust flame, and floating flight movement.
+- **Individual personalities:** randomized names and moods; sleepy companions move more slowly.
 - **Animated movement:** independent wandering, bobbing, flight, and idle variation.
 - **Companion collection:** up to 16 pets at once, with a species picker and random companion button.
 - **Direct interaction:** drag pets to reposition them, left-click to toggle flight, and right-click to dismiss an individual pet.
-- **Quick controls:** pause/resume, show/hide pets without closing the overlay, and a compact settings panel.
-- **Persistent preferences:** pause state, visibility, name labels, ambient sparkles, and movement speed survive Quickshell config reloads.
-- **Click-through desktop:** only the toolbar, popovers, and pet hitboxes accept pointer input; the rest of the transparent overlay passes clicks through.
-- **Self-contained source:** no network access, telemetry, downloaded assets, binary blobs, or root privileges.
+- **Quick controls:** pause/resume, show/hide pets, and a compact settings panel.
+- **Persistent preferences:** visibility, name labels, ambient sparkles, and movement speed survive Quickshell config reloads.
+- **Click-through desktop:** only the toolbar, panels, and companion hitboxes accept pointer input.
+- **Self-contained source:** no network access, telemetry, downloaded runtime assets, or root privileges.
 
-The 21-cell atlas now uses custom, softly shaded kitten artwork for the standard cat. The other 19 species and dedicated jetpack-cat artwork remain intact. A separate `premium-shimeji/` folder also provides a lightweight single-kitten alternative; do not run both full-screen overlays together.
+The complete multi-character plugin is at the **repository root**. The separate `premium-shimeji/` directory is only the single-cat alternative. Installing that subdirectory alone will give you only the cat, not the companion collection.
 
-## Install
+## Install the full collection
 
-### Nexus / community plugin store
+Run these commands from a terminal:
 
-The Caelestia community store is maintained separately at [caelestia-kde/plugins](https://github.com/caelestia-kde/plugins). A plugin appears in Nexus's official browser only after its store contribution is reviewed and merged. This repository by itself does not force-add an entry to the official store.
-
-If your Nexus build supports adding a custom Git source, use:
-
-`https://github.com/jedixscum/caelestia-desktop-companions`
-
-If Nexus only reads the official community index, use the manual test below until the store contribution is accepted.
-
-### Manual test
-
-From a terminal:
-
-```sh
+```bash
 git clone https://github.com/jedixscum/caelestia-desktop-companions.git
 cd caelestia-desktop-companions
-quickshell -p ./main.qml
+bash install.sh
 ```
 
-Stop the test instance with Ctrl+C. Do not start a second copy if the plugin is already loaded by your shell.
+The installer copies the complete root plugin—including its manifest, QML entry point, and 20-species artwork atlas—to:
+
+```
+~/.config/caelestia/plugins/caelestia-desktop-companions
+```
+
+Then open Caelestia's Plugins page, enable **Caelestia Desktop Companions**, and restart the shell using the shell restart control shown by your Caelestia build. Disable the separately installed **Shimeji Cat** plugin first so two full-screen desktop overlays do not run on top of each other.
+
+The installer backs up an existing installation of this plugin rather than deleting it.
 
 ## Controls
 
@@ -64,24 +60,22 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 ## Compatibility and safety
 
 - Target: Caelestia KDE on KDE Plasma 6 Wayland with Quickshell.
-- The plugin runs as the current user. It does not install KWin effects, change system settings, or require elevated privileges.
+- Runs as the current user; no elevated privileges or system setting changes.
 - The full-screen panel uses a Quickshell input mask so desktop clicks outside companion and control hitboxes should pass through.
-- Input-region behavior can vary by compositor and Quickshell version. If the overlay intercepts desktop clicks or does not render, disable the plugin and inspect the Quickshell logs.
-- The plugin does not import or replace Shimeji assets. Avoid running multiple full-screen pet overlays if they conflict.
+- Input-region behavior can vary by compositor and Quickshell version. If the overlay intercepts desktop clicks or does not render, disable the plugin and inspect Quickshell logs.
+- Do not run the full collection and the standalone `premium-shimeji/` cat overlay simultaneously.
 
-## Validation status
+## Validation
 
-GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite gradient IDs, all 21 atlas cells, companion roster, and interaction hooks. `qmlformat` parses both QML entry points when installed.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite IDs, all 21 atlas cells, the full companion roster, and interaction hooks. CI source checks are not a substitute for a live desktop smoke test on your exact Caelestia / Quickshell version.
 
-CI source checks are not a substitute for a runtime test on your exact Caelestia / Quickshell version. The plugin still needs a live desktop smoke test for rendering, click-through behavior, dragging, and reload persistence.
+Run local checks with:
 
-## Development
-
-Run the local checks with:
-
-```sh
+```bash
 bash tests/check-qml.sh
 ```
+
+## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
