@@ -125,7 +125,8 @@ PanelWindow {
         "cat", "dog", "fox", "bunny", "frog", "duck",
         "ghost", "slime", "penguin", "dragon", "robot",
         "raccoon", "owl", "capybara", "red-panda", "axolotl",
-        "bee", "bat", "panda", "unicorn"
+        "bee", "bat", "panda", "unicorn",
+        "mushroom", "demon", "alien", "drone"
     ]
     property var palettes: ({
         cat: "#24242d", dog: "#b97845", fox: "#d87936",
@@ -134,7 +135,8 @@ PanelWindow {
         dragon: "#8c75c8", robot: "#91a8bb",
         raccoon: "#85858d", owl: "#a98761", capybara: "#a87955",
         "red-panda": "#c66d42", axolotl: "#ef9bb5", bee: "#e8bf36",
-        bat: "#5d536f", panda: "#f0eee8", unicorn: "#d7b9ef"
+        bat: "#5d536f", panda: "#f0eee8", unicorn: "#d7b9ef",
+        mushroom: "#e58a91", demon: "#8060b5", alien: "#91d66d", drone: "#8bb8d0"
     })
     property int nextId: 0
     property var petNames: [
@@ -204,7 +206,10 @@ PanelWindow {
 
     function spriteIndex(index) {
         var pet = companions.get(index)
-        return pet.kind === "cat" && pet.flying ? 20 : root.species.indexOf(pet.kind)
+        if (pet.kind === "cat" && pet.flying)
+            return 20
+        var cell = root.species.indexOf(pet.kind)
+        return cell > 19 ? cell + 1 : cell
     }
 
     Repeater {
@@ -414,7 +419,7 @@ PanelWindow {
         anchors.right: toolbar.right
         anchors.topMargin: 8
         width: 278
-        height: 260
+        height: 310
         radius: 16
         color: "#ee202431"
         border.color: "#667b8da8"
