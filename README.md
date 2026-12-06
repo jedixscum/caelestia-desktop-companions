@@ -8,7 +8,7 @@ A source-only Quickshell desktop-pet plugin for Caelestia KDE. It adds a collect
 
 ## What's included
 
-- **20 selectable companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, and unicorn.
+- **24 selectable companion species:** cat, dog, fox, bunny, frog, duck, ghost, slime, penguin, dragon, robot, raccoon, owl, capybara, red panda, axolotl, bee, bat, panda, unicorn, mushroom, demon, alien, and drone.
 - **Jetpack black cat:** a dedicated illustrated atlas cell with a metal backpack, exhaust flame, and floating flight movement.
 - **Individual personalities:** randomized names and moods; sleepy companions move more slowly.
 - **Animated movement:** independent wandering, bobbing, flight, and idle variation.
@@ -31,7 +31,7 @@ cd caelestia-desktop-companions
 bash install.sh
 ```
 
-The installer copies the complete root plugin—including its manifest, QML entry point, and 20-species artwork atlas—to:
+The installer copies the complete root plugin—including its manifest, QML entry point, and 24-species artwork atlas—to:
 
 ```
 ~/.config/caelestia/plugins/caelestia-desktop-companions
@@ -45,7 +45,7 @@ The installer backs up an existing installation of this plugin rather than delet
 
 | Control | Action |
 | --- | --- |
-| Choose | Open the 20-species picker and spawn the selected pet |
+| Choose | Open the 24-species picker and spawn the selected pet |
 | ＋ Friend | Spawn a random companion |
 | Jetpack cat | Spawn a flying black cat |
 | Pause / play | Pause or resume autonomous movement |
@@ -67,7 +67,7 @@ The settings panel toggles name labels and ambient sparkles, adjusts movement sp
 
 ## Validation
 
-GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite IDs, all 21 atlas cells, the full companion roster, and interaction hooks. CI source checks are not a substitute for a live desktop smoke test on your exact Caelestia / Quickshell version.
+GitHub Actions checks the manifest, QML syntax, SVG XML validity, unique sprite IDs, all 25 atlas cells, the full companion roster, and interaction hooks. CI source checks are not a substitute for a live desktop smoke test on your exact Caelestia / Quickshell version.
 
 Run local checks with:
 
