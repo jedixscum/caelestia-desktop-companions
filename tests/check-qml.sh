@@ -12,7 +12,7 @@ from pathlib import Path
 manifest = json.loads(Path("metadata.json").read_text())
 assert manifest["id"] == "caelestia-desktop-companions"
 assert manifest["type"] == "quickshell"
-assert manifest["version"] == "0.4.0"
+assert manifest["version"] == "0.5.0"
 assert manifest["license"] == "GPL-3.0-or-later"
 assert Path("main.qml").is_file()
 assert Path("LICENSE").is_file()
@@ -33,7 +33,8 @@ for token in ("ShellRoot", "PersistentProperties", "PanelWindow", "WlrLayershell
 
 atlas = ET.parse("assets/pets/companions.svg").getroot()
 ns = {"svg": "http://www.w3.org/2000/svg"}
-assert len(atlas.findall("svg:g", ns)) == 25
+assert len(atlas.findall("svg:g", ns)) == 100
+assert atlas.attrib["height"] == "2560"
 ids = [node.attrib["id"] for node in atlas.iter() if "id" in node.attrib]
 assert len(ids) == len(set(ids)), "SVG IDs must be unique"
 
@@ -59,7 +60,10 @@ for pet in species:
 assert qml.count("companions.get(") >= 16
 assert "running: !settings.paused && settings.petsVisible" in qml
 assert "assets/pets/companions.svg" in qml
+assert "Qt.size(640, 2560)" in qml
 assert "root.spriteIndex(hitTarget.index)" in qml
+assert "speciesCell * 4 + frame" in qml
+assert "Math.floor((companions.get(hitTarget.index).phase * 2.0) % 4)" in qml
 assert "https://" not in qml, "runtime QML should not fetch remote assets"
 assert "Qt.LeftButton | Qt.RightButton" in qml
 print(f"Manifest and source checks passed ({len(species)} species).")
