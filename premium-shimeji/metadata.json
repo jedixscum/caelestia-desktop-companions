@@ -1,22 +1,40 @@
 {
-  "id": "desktop-companions",
-  "name": "Desktop Companions",
-  "version": "0.4.0",
+  "id": "shimeji-cat",
+  "name": "Shimeji Cat",
+  "description": "The original 46-frame Shimeji cat for Caelestia: wanders, idles, sleeps, tumbles, eats, and can be picked up and tossed.",
+  "icon": "icon.png",
+  "version": "1.1.0",
   "type": "quickshell",
+  "restart": true,
+  "backgroundWidgets": [
+    {
+      "id": "shimeji-cat",
+      "name": "Shimeji Cat",
+      "component": "ShimejiCat.qml"
+    }
+  ],
+  "settings": [
+    {
+      "id": "petCount",
+      "label": "Cat count",
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    }
+  ],
   "author": {
-    "name": "jedixscum"
+    "name": "0xSolanaceae",
+    "url": "https://github.com/0xSolanaceae"
   },
   "license": "GPL-3.0-or-later",
-  "repository": "https://github.com/jedixscum/caelestia-desktop-companions",
-  "homepage": "https://github.com/jedixscum/caelestia-desktop-companions",
-  "icon": "assets/pets/cream-kitten.svg",
   "keywords": [
-    "desktop pet",
     "shimeji",
-    "animated cat",
-    "companion",
-    "quickshell",
-    "caelestia"
+    "cat",
+    "pet",
+    "desktop",
+    "mascot"
   ],
   "shell-compat": {
     "min": "2.3"

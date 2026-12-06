@@ -1,52 +1,35 @@
-# Desktop Companions — Premium Shimeji Cat
+# Shimeji Cat — Caelestia plugin
 
-This is an optional standalone Caelestia / Quickshell plugin folder in this repository. Use it as a single-cat alternative to the main 20-species overlay; do not run both full-screen overlays at once. It introduces **Mochi**, an original cream kitten companion drawn in a polished, soft-shaded Shimeji-inspired style.
+A desktop companion for Caelestia using the **original 46 transparent PNG frames** supplied in this package. The artwork is loaded directly from `sprites/shime1.png` through `sprites/shime46.png`; it is not redrawn, vectorized, recolored, or packed into a lossy sprite sheet.
 
 ## Features
 
-- One Mochi companion on every connected monitor
-- Transparent desktop layer with a click mask, so clicks pass through everywhere except Mochi and the small companion menu
-- Gentle idle bob and smooth autonomous wandering along the screen edge
-- Edge turning and horizontal mirroring
-- Drag Mochi anywhere on the current monitor
-- Left-click to hop; right-click or double-click for the menu
-- Pause/resume wandering, toggle the name label, and cycle companion size
-- Preferences preserved through Quickshell PersistentProperties
-- No background daemon, web runtime, network access, or extra native plugin
+- Original 128 × 128 RGBA sprite frames with their transparency preserved.
+- One cat by default; the plugin's setting allows 1–10 cats.
+- Desktop-floor wandering, turning at screen edges, gravity, and mouse drag/release physics.
+- Frame animations for walking, idle, sleeping, looking up, tumbling, climbing poses, sitting, and eating.
+- Uses the Caelestia taskbar position/thickness to place the walking floor above the bar.
+- Per-screen instances through the Caelestia background-widget plugin API.
+
+## Requirements
+
+- Caelestia 2.3 or newer.
+- Quickshell and the Caelestia plugin environment.
 
 ## Install
 
-1. Clone or download the repository.
-2. In Caelestia Nexus, open **Meta → Settings → Plugins**.
-3. Choose the option to install a plugin you built yourself.
-4. Select the `premium-shimeji` folder (the folder containing this `metadata.json`).
-5. Enable **Desktop Companions**. Restart the shell only if Nexus does not load the new plugin immediately.
+Install this folder as a Caelestia plugin using the shell's plugin manager/Nexus import flow. If installing manually, copy the **entire `shimeji-cat` directory** (not just the QML files) into the plugin directory recognized by your Caelestia installation. Keep the `sprites/` directory beside `ShimejiCat.qml`.
 
-## Controls
+The exact plugin directory can differ by Caelestia installation, so this package deliberately does not guess a destination or overwrite an existing plugin.
 
-| Input | Action |
-| --- | --- |
-| Left-click Mochi | Hop |
-| Right-click or double-click | Open/close the companion menu |
-| Drag | Move Mochi |
-| Wandering | Pause or resume autonomous movement |
-| Show/Hide name | Toggle the name label |
-| Size | Cycle through 176, 200, 224, and 128 px |
+## Configuration
 
-## Development
+The plugin exposes `petCount` in its metadata (1–10, default 1). `spritePath` in `ShimejiCat.qml` can be changed to another directory containing the same numbered PNG frames. It accepts a relative path, an absolute path, `~/...`, or `root:/...`.
 
-Run the plugin directly with Quickshell:
+## Validation
 
-```sh
-qs -p main.qml
-```
+Run `bash tests/validate-assets.sh` from this directory. It verifies all 46 frames exist, are 128 × 128 RGBA PNGs, and that the frame names used by the QML animation map exist.
 
-The artwork is bundled locally in `assets/pets/cream-kitten.svg`; the SVG contains the original transparent character image, so the plugin does not download assets at runtime.
+## Attribution and license
 
-## Compatibility
-
-The manifest declares Caelestia shell compatibility from 2.3 onward. The UI uses Quickshell `PanelWindow`, `Region`, `Variants`, and Qt Quick types.
-
-## License
-
-GPL-3.0-or-later. See the repository's `LICENSE` file.
+This is the supplied Shimeji Cat plugin source, retaining its GPL-3.0-or-later license and upstream attribution. See `LICENSE` and `metadata.json`.
