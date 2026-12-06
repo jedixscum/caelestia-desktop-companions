@@ -1,0 +1,79 @@
+name: Import original Shimeji Cat assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-shimeji-cat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-original-shimeji-cat
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and validate packaged Shimeji Cat
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-all-errors \
+            "https://media.base44.com/files/public/6b14b169d49878288821d41c/65ab5be91254aa97dfc25398cc15d7a6_shimeji-cat-caelestia-110.zip" \
+            --output /tmp/shimeji-cat.zip
+          unzip -tq /tmp/shimeji-cat.zip
+          mkdir -p /tmp/shimeji-import
+          unzip -q /tmp/shimeji-cat.zip -d /tmp/shimeji-import
+          test -f /tmp/shimeji-import/shimeji-cat/metadata.json
+          test -f /tmp/shimeji-import/shimeji-cat/main.qml
+          test -f /tmp/shimeji-import/shimeji-cat/ShimejiCat.qml
+          test -f /tmp/shimeji-import/shimeji-cat/ShimejiSprite.qml
+          test -f /tmp/shimeji-import/shimeji-cat/icon.png
+          test "$(find /tmp/shimeji-import/shimeji-cat/sprites -maxdepth 1 -type f -name 'shime*.png' | wc -l)" -eq 46
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import struct
+          root = Path("/tmp/shimeji-import/shimeji-cat")
+          manifest = json.loads((root / "metadata.json").read_text())
+          assert manifest, "metadata.json is empty"
+          for p in (root / "sprites").glob("shime*.png"):
+              data = p.read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG: {p}"
+              w, h = struct.unpack(">II", data[16:24])
+              assert (w, h) == (128, 128), f"Unexpected dimensions in {p}: {w}x{h}"
+          print("Validated manifest and all 46 128x128 PNG sprites.")
+          PY
+
+      - name: Replace premium-shimeji with the original Shimeji Cat package
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf premium-shimeji
+          cp -a /tmp/shimeji-import/shimeji-cat premium-shimeji
+          test "$(find premium-shimeji/sprites -maxdepth 1 -type f -name 'shime*.png' | wc -l)" -eq 46
+          if [ -f premium-shimeji/tests/validate-assets.sh ]; then
+            bash premium-shimeji/tests/validate-assets.sh
+          fi
+
+      - name: Commit imported source and artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A premium-shimeji
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Replace premium companion with original Shimeji Cat"
+          git push
